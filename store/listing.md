@@ -14,6 +14,8 @@ Everything stays on your device. No accounts, no analytics, nothing transmitted.
 
 AuntieWatch is an independent project and is not affiliated with or endorsed by the BBC. It is not a way to watch iPlayer.
 
+Provided free and purely in the public interest, as is, without warranty. To the fullest extent permitted by law, the author accepts no liability arising from its use.
+
 **Privacy policy:** https://github.com/Ed-Marsh/auntiewatch/blob/main/PRIVACY.md
 **Support:** https://github.com/Ed-Marsh/auntiewatch/issues
 

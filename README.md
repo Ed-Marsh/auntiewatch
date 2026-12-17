@@ -28,6 +28,11 @@ To build from source instead, run `python3 build.py` (`py build.py` on Windows).
 - Client-side navigation is not counted as a new visit.
 - Private windows are not covered unless you allow the extension in them.
 
+## Disclaimer
+AuntieWatch is a free, non-commercial project provided purely in the public interest, to help people see and control how their own browser interacts with the BBC. It is not affiliated with or endorsed by the BBC.
+
+It is provided "as is", without warranty of any kind. Counts may be incomplete or inaccurate and blocking may not catch everything, so don't rely on it as evidence of anything, including whether you need a TV licence. To the fullest extent permitted by law, the author accepts no liability for any loss, damage or other consequence arising from its use or from reliance on it.
+
 ## Licence
 [MIT](LICENSE)
 
