@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>AuntieWatch</title>
+<style>
+:root{color-scheme:light dark;--line:#8884}
+body{font:14px system-ui;width:392px;margin:0;padding:14px}
+h1{font-size:16px;margin:0 0 12px} h2{font-size:12px;text-transform:uppercase;opacity:.65;margin:18px 0 6px}
+select,textarea,button{font:inherit;box-sizing:border-box} select,textarea{width:100%;padding:6px}
+table{width:100%;border-collapse:collapse} td{padding:4px 0;border-bottom:1px solid var(--line)} td:last-child{text-align:right}
+#chart{display:flex;align-items:end;gap:2px;height:90px;border-bottom:1px solid var(--line)}
+#chart i{flex:1;background:#c0392b;min-height:1px}
+.row{display:flex;gap:6px;margin-top:6px}
+small{opacity:.65}
+</style></head><body>
+<h1>AuntieWatch</h1>
+<label>Blocking
+<select id="mode">
+  <option value="off">Off (monitor only)</option>
+  <option value="embeds">Block BBC content on other sites</option>
+  <option value="all">Block everything from the BBC</option>
+</select></label>
+<h2>Period</h2>
+<select id="range"><option value="1">Today</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="365">Last year</option></select>
+<h2>Totals</h2><table id="totals"></table>
+<h2>Activity per day</h2><div id="chart"></div><small id="span"></small>
+<h2>Sites pulling in BBC content</h2><table id="sites"></table>
+<h2>Sites linking to the BBC</h2><table id="links"></table>
+<h2>Domains treated as BBC</h2>
+<textarea id="domains" rows="5"></textarea>
+<div class="row"><button id="save">Save domains</button><button id="csv">Export CSV</button><button id="clear">Clear stats</button></div>
+<script src="dashboard.js"></script>
+</body></html>
