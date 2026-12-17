@@ -27,6 +27,21 @@ function record(kind, site, n = 1) {
   }, 400);
 }
 
+// Never persist anything from private windows. If we can't tell, and we're allowed in them, don't record.
+async function isPrivate(tabId, hint) {
+  if (typeof hint === 'boolean') return hint;
+  if (tabId >= 0) try { return (await api.tabs.get(tabId)).incognito; } catch {}
+  return api.extension.isAllowedIncognitoAccess();
+}
+
+// Could our own rule have caused this failure? (Another blocker or a cancelled load still can.)
+function ruleApplies(d, mode, domains) {
+  if (!match(host(d.url), domains)) return false;
+  if (mode === 'all') return true;
+  if (mode !== 'embeds' || d.type === 'main_frame') return false;
+  return !match(host(d.initiator || d.originUrl || ''), domains);
+}
+
 async function topSite(tabId, fallback) {
   if (tabId >= 0) try { const h = host((await api.tabs.get(tabId)).url); if (h) return h; } catch {}
   return host(fallback || '') || '(background)';
@@ -40,6 +55,7 @@ api.webRequest.onBeforeRequest.addListener(async d => {
   if (!match(h, domains) || counted.has(d.requestId)) return;
   counted.add(d.requestId);
   if (counted.size > 5000) counted.delete(counted.values().next().value);
+  if (await isPrivate(d.tabId, d.incognito)) return;
   if (d.type === 'main_frame') return record('visit', h);
   const site = await topSite(d.tabId, d.initiator || d.originUrl);
   if (match(site, domains)) return record('internal', site);
@@ -49,11 +65,12 @@ api.webRequest.onBeforeRequest.addListener(async d => {
 api.webRequest.onErrorOccurred.addListener(async d => {
   if (!/ERR_BLOCKED_BY_CLIENT|NS_ERROR_ABORT/.test(d.error)) return;
   const { mode, domains } = await settings();
-  if (mode !== 'off' && match(host(d.url), domains)) record('blocked', host(d.url));
+  if (!ruleApplies(d, mode, domains) || await isPrivate(d.tabId, d.incognito)) return;
+  record('blocked', host(d.url));
 }, { urls: ['<all_urls>'] });
 
 api.runtime.onMessage.addListener((m, sender) => {
-  if (m?.type !== 'links' || !sender.tab) return;
+  if (m?.type !== 'links' || !sender.tab || sender.tab.incognito) return;
   settings().then(async ({ domains }) => {
     const n = m.hosts.filter(h => match(h, domains)).length;
     const site = await topSite(sender.tab.id, sender.url);

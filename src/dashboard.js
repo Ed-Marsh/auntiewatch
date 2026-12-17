@@ -2,7 +2,7 @@ const api = globalThis.browser ?? globalThis.chrome;
 const $ = id => document.getElementById(id);
 const DEFAULT_DOMAINS = ['bbc.co.uk', 'bbc.com', 'bbci.co.uk', 'bbc.net.uk', 'bbc.in'];
 const LABELS = { visit: 'BBC pages opened', internal: 'Requests made while on the BBC', iframe: 'BBC iframes on other sites',
-  resource: 'Other BBC requests from other sites', link: 'Links to the BBC seen', blocked: 'Requests blocked' };
+  resource: 'Other BBC requests from other sites', link: 'Links to the BBC seen', blocked: 'Failed/blocked BBC requests' };
 let stats = {};
 const key = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
 function table(el, rows) {

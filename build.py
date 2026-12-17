@@ -3,7 +3,7 @@
 import json, shutil, os
 icons = {s: f"icons/{s}.png" for s in ("16", "32", "48", "128")}
 home = "https://github.com/Ed-Marsh/auntiewatch"
-base = dict(manifest_version=3, name="AuntieWatch", version="1.0.0",
+base = dict(manifest_version=3, name="AuntieWatch", version="1.0.1",
   description="See how often your browser talks to Auntie, and block her if you like. Unofficial, not affiliated with the BBC.",
   homepage_url=home, icons=icons,
   permissions=["storage", "unlimitedStorage", "webRequest", "declarativeNetRequest", "tabs"],

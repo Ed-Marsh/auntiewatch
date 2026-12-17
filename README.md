@@ -26,7 +26,8 @@ To build from source instead, run `python3 build.py` (`py build.py` on Windows).
 ## Limitations
 - Blocking is by domain. BBC material hosted on another site's servers is not detected.
 - Client-side navigation is not counted as a new visit.
-- Private windows are not covered unless you allow the extension in them.
+- Private windows are never counted. Blocking applies in them if you allow the extension to run there.
+- The failed/blocked count can include BBC requests stopped by another blocker or cancelled by the browser.
 
 ## Disclaimer
 AuntieWatch is a free, non-commercial project provided purely in the public interest, to help people see and control how their own browser interacts with the BBC. It is not affiliated with or endorsed by the BBC.

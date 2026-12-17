@@ -13,7 +13,7 @@ In the extension's local storage, on your device only:
 - Daily counts of BBC visits, requests, links and blocked requests. These include hostnames: BBC hostnames you visited or that were blocked, and the hostnames of other sites that loaded or linked to BBC content. **This reveals some of your browsing history to anyone with access to your browser profile.**
 - Your blocking mode and domain list.
 
-Full URLs, paths and query strings are not stored.
+Full URLs, paths and query strings are not stored. Nothing from private or incognito windows is recorded, even if you allow the extension to run in them (blocking still applies there).
 
 ## Your control
 Counts are kept until you press **Clear stats** or uninstall the extension. **Export CSV** saves a file to your device only when you press it.
