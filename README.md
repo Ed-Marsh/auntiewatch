@@ -16,13 +16,12 @@ Unofficial, and not affiliated with or endorsed by the BBC.
 
 > Coming soon to the Chrome & Firefox stores, when Ed gets a minute to set up accounts.
 
-Until then, install it from GitHub. You'll need Python 3.
+Until then, grab the zip for your browser from the [latest release](https://github.com/Ed-Marsh/auntiewatch/releases/latest).
 
-1. Get the code: `git clone https://github.com/Ed-Marsh/auntiewatch.git` (or **Code > Download ZIP** above, and unzip it)
-2. In that folder, run `python3 build.py` (`py build.py` on Windows). This creates `dist/`.
-3. Load it:
-   - **Chrome:** go to `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick `dist/chrome`. Keep the folder where it is, as Chrome loads it from there.
-   - **Firefox 142+:** go to `about:debugging`, click **This Firefox > Load Temporary Add-on** and pick `dist/firefox/manifest.json`. Temporary add-ons are removed when Firefox restarts.
+- **Chrome:** unzip `auntiewatch-chrome-*.zip`, go to `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the unzipped folder. Keep the folder where it is, as Chrome loads it from there.
+- **Firefox 142+:** go to `about:debugging`, click **This Firefox > Load Temporary Add-on** and pick `auntiewatch-firefox-*.zip` (no need to unzip). Temporary add-ons are removed when Firefox restarts.
+
+To build from source instead, run `python3 build.py` (`py build.py` on Windows). Builds and zips are written to `dist/`.
 
 ## Limitations
 - Blocking is by domain. BBC material hosted on another site's servers is not detected.
